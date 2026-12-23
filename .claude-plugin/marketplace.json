@@ -1,0 +1,16 @@
+{
+  "name": "binovainstitute-financial-review-expert",
+  "version": "1.0.0",
+  "owner": {
+    "name": "Binova Institute",
+    "url": "https://binovainstitute.com"
+  },
+  "plugins": [
+    {
+      "name": "financial-review-expert",
+      "description": "Open-source CFO 5-Pillar financial statement diagnostic engine and skill by Binova Institute.",
+      "source": "./skills/financial-review-expert",
+      "license": "Apache-2.0 AND CC-BY-SA-4.0"
+    }
+  ]
+}

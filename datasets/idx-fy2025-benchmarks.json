@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "title": "Indonesia Stock Exchange (IDX) Cash Flow & Earnings Quality Benchmark Dataset (FY2025 Audited)",
+    "author": "Binova Institute (PT Inovasi Berdampak Besar)",
+    "license": "CC-BY-SA-4.0",
+    "source_url": "https://binovainstitute.com/financial-review-canvas/",
+    "updated_at": "2026-12-23",
+    "currency": "IDR (Billions)"
+  },
+  "cases": [
+    {
+      "ticker": "NAYZ",
+      "company_name": "PT Hassana Boga Sejahtera Tbk",
+      "sector": "Baby Food & Consumer F&B",
+      "scale_category": "Medium Enterprise (Indonesia PP 7/2021)",
+      "fiscal_year": "FY2025 Audited",
+      "revenue_bn_idr": 23.86,
+      "revenue_yoy_pct": -31.9,
+      "net_income_bn_idr": -4.29,
+      "operating_cashflow_bn_idr": 12.2,
+      "pattern": "Fake Cash Trap (Receivables Liquidation Illusion)",
+      "key_lesson": "Positive operating cash flow of IDR 12.20B came primarily from one-off receivables collection while revenue dropped 31.9% and the company posted a net loss of IDR 4.29B.",
+      "fdc_verdict": "HOLD / REJECT EXPANSION"
+    },
+    {
+      "ticker": "PPGL",
+      "company_name": "PT Prima Globalindo Logistik Tbk",
+      "sector": "Logistics & Freight Forwarding",
+      "scale_category": "Medium Enterprise - Growth",
+      "fiscal_year": "FY2025 Audited",
+      "pattern": "Working Capital Discipline & Measured Expansion",
+      "key_lesson": "Demonstrates why revenue trajectory, receivables collection (DSO), and operating overhead must align before adding fixed fleet capacity; favors reversible leasing pilots.",
+      "fdc_verdict": "SMALL PILOT (TWO-WAY DOOR)"
+    },
+    {
+      "ticker": "MIKA",
+      "company_name": "PT Mitra Keluarga Karyasehat Tbk",
+      "sector": "Healthcare / Hospital Network",
+      "scale_category": "Large Enterprise",
+      "fiscal_year": "FY2025 Audited",
+      "pattern": "High Cash Earnings Quality & Disciplined Capital Allocation",
+      "key_lesson": "Strong operating margins, consistent profit-to-cash conversion, near-zero debt, and CapEx fully funded by internal cash generation.",
+      "fdc_verdict": "APPROVE & PROCEED"
+    },
+    {
+      "ticker": "MYOR",
+      "company_name": "PT Mayora Indah Tbk",
+      "sector": "FMCG Food & Beverage Manufacturing",
+      "scale_category": "Large Enterprise",
+      "fiscal_year": "FY2025 Audited",
+      "pattern": "Export Scale & Cash Conversion Cycle Management",
+      "key_lesson": "Illustrates how large-scale manufacturers must safeguard gross margin headroom, inventory turnover, and staged financing when raw material costs fluctuate.",
+      "fdc_verdict": "RESTRUCTURE WITH MARGIN GUARDRAILS"
+    }
+  ]
+}

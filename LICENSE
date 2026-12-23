@@ -1,0 +1,15 @@
+Dual-Scope Open License for Financial Review Canvas (v1.0.0)
+Copyright 2026 Binova Institute (PT Inovasi Berdampak Besar)
+
+1. Content, Methodology, Canvases, PDFs, Spreadsheets, Datasets & Skill Docs:
+   Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+   See LICENSE-CONTENT-CC-BY-SA-4.0.txt.
+
+2. Source Code, Calculation Engines (Node.js & Python), Offline HTML App & package.json:
+   Licensed under the Apache License, Version 2.0.
+   See LICENSE-CODE-APACHE-2.0.txt and NOTICE.
+
+100% Private Internal Corporate Use:
+You may use, adapt, and run all templates, spreadsheets, HTML apps, and engines internally
+for private company reviews without publishing your company data or internal modifications.
+ShareAlike applies only if you publicly redistribute adapted versions of the methodology or templates.

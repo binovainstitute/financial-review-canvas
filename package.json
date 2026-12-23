@@ -1,0 +1,30 @@
+{
+  "name": "@binovainstitute/financial-review-canvas",
+  "version": "1.0.0",
+  "description": "Open-source Financial Review Canvas by Binova Institute: 5-Pillar trailing financial diagnostic engine (Node.js ESM + Python), offline HTML app, fillable PDFs, Google Sheets workbook, and AI CFO skill.",
+  "type": "module",
+  "main": "./core/engine.mjs",
+  "exports": {
+    ".": "./core/engine.mjs"
+  },
+  "scripts": {
+    "test": "node core/engine.test.mjs && python3 -B skills/financial-review-expert/scripts/test_and_lint.py"
+  },
+  "keywords": [
+    "financial-review-canvas",
+    "cfo",
+    "financial-diagnostics",
+    "dupont-roe",
+    "altman-z-score",
+    "working-capital",
+    "cash-conversion-cycle",
+    "binova-institute"
+  ],
+  "author": "Binova Institute (PT Inovasi Berdampak Besar)",
+  "license": "(CC-BY-SA-4.0 AND Apache-2.0)",
+  "homepage": "https://binovainstitute.com/financial-review-canvas/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/binovainstitute/financial-review-canvas.git"
+  }
+}
