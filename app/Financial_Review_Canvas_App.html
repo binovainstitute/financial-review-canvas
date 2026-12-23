@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Review Canvas - Offline Diagnostic App | Binova Institute</title>
+  <style>
+    :root {
+      --navy: #191839;
+      --navy-soft: #262552;
+      --teal: #0f766e;
+      --teal-soft: #e6f4f1;
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #d9e2ec;
+      --text: #102a43;
+      --muted: #486581;
+      --safe-bg: #e6f6ec;
+      --safe-fg: #0b6e4f;
+      --caut-bg: #fff6e0;
+      --caut-fg: #9a6700;
+      --crit-bg: #fdecec;
+      --crit-fg: #b42318;
+      --miss-bg: #eef2f6;
+      --miss-fg: #52606d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 4px solid var(--teal);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    header h1 {
+      margin: 2px 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    header p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .privacy-pill {
+      background: rgba(15, 118, 110, 0.25);
+      border: 1px solid #2dd4bf;
+      color: #ccfbf1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1240px;
+      margin: 20px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(16, 42, 67, 0.05);
+    }
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--teal-soft); border-color: var(--teal); }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #0d625b; }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin: 14px 0 6px;
+    }
+    .input-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .input-table th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 4px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .input-table td {
+      padding: 4px;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    .input-table input, .meta-grid input, .meta-grid select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .input-table input:focus, .meta-grid input:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.25);
+      border-color: var(--teal);
+    }
+    .grade-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .grade-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .grade-A .grade-badge { background: var(--safe-bg); color: var(--safe-fg); }
+    .grade-B .grade-badge { background: #e0f2fe; color: #0369a1; }
+    .grade-C .grade-badge { background: var(--caut-bg); color: var(--caut-fg); }
+    .grade-D .grade-badge { background: #ffedd5; color: #c2410c; }
+    .grade-F .grade-badge { background: var(--crit-bg); color: var(--crit-fg); }
+    .grade-title { font-size: 18px; font-weight: 800; color: var(--navy); margin: 0 0 2px; }
+    .grade-sub { font-size: 13px; color: var(--muted); margin: 0; }
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .pillar-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #ffffff;
+    }
+    .pillar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .pillar-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+    .status-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .st-SAFE { background: var(--safe-bg); color: var(--safe-fg); }
+    .st-CAUTION { background: var(--caut-bg); color: var(--caut-fg); }
+    .st-CRITICAL { background: var(--crit-bg); color: var(--crit-fg); }
+    .st-MISSING { background: var(--miss-bg); color: var(--miss-fg); }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 3px 0;
+      border-bottom: 1px dashed #edf2f7;
+    }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .redflags-box {
+      background: #fffafa;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #b42318;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .redflags-box.clean {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+      border-left-color: #0b6e4f;
+    }
+    .redflags-box h3 { margin: 0 0 6px; font-size: 14px; color: var(--navy); }
+    .redflags-box ul { margin: 0; padding-left: 18px; font-size: 13px; }
+    .handoff-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 720px) {
+      .handoff-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .handoff-card {
+      background: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .handoff-label { font-size: 11px; color: var(--teal); font-weight: 700; text-transform: uppercase; }
+    .handoff-num { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .handoff-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    footer {
+      max-width: 1240px;
+      margin: 0 auto 32px;
+      padding: 0 20px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    @media print {
+      header { padding: 12px 16px; }
+      main { grid-template-columns: 1fr; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-eyebrow">Binova Institute Open-Source CFO Toolkit</div>
+        <h1>Financial Review Canvas - Offline Diagnostic App</h1>
+        <p>5-Pillar Trailing Financial Check-Up, Fake Cash Trap Screen, Working Capital Cash Leakage, Private Altman Z'-Score, and 4-Number Handoff to Financial Decision Canvas.</p>
+      </div>
+      <div class="privacy-pill">100% Offline &amp; Client-Side (Zero Network Calls)</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel no-print">
+      <h2>1. Financial Inputs (Current &amp; Optional Prior Period)</h2>
+      <div class="preset-bar">
+        <button class="btn" onclick="loadPreset('NAYZ')">IDX: NAYZ (Fake Cash Trap)</button>
+        <button class="btn" onclick="loadPreset('PPGL')">IDX: PPGL (DSO Strain)</button>
+        <button class="btn" onclick="loadPreset('MIKA')">IDX: MIKA (Grade A)</button>
+        <button class="btn" onclick="loadPreset('MYOR')">IDX: MYOR (QoI Watch)</button>
+        <button class="btn" onclick="clearInputs()">Clear</button>
+      </div>
+      <div class="meta-grid">
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);">Currency / Scale</label>
+          <input id="currency" value="IDR (Millions)" oninput="recalc()" />
+        </div>
+        <div>
+          <label style="font-size:11px;font-weight:700;color:var(--muted);">Period Days (365=FY, 90=Qtr)</label>
+          <input id="periodDays" type="number" value="365" oninput="recalc()" />
+        </div>
+      </div>
+
+      <div class="section-tag">Income Statement (P&amp;L)</div>
+      <table class="input-table">
+        <thead><tr><th>Line Item</th><th>Current</th><th>Prior (Optional)</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue *</td><td><input id="c_revenue" type="number" step="any" oninput="recalc()" /></td><td><input id="p_revenue" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>COGS</td><td><input id="c_cogs" type="number" step="any" oninput="recalc()" /></td><td><input id="p_cogs" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>OPEX</td><td><input id="c_opex" type="number" step="any" oninput="recalc()" /></td><td><input id="p_opex" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>EBIT (Operating Profit)</td><td><input id="c_ebit" type="number" step="any" oninput="recalc()" /></td><td><input id="p_ebit" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>Interest Expense</td><td><input id="c_interestExpense" type="number" step="any" oninput="recalc()" /></td><td><input id="p_interestExpense" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>Net Income</td><td><input id="c_netIncome" type="number" step="any" oninput="recalc()" /></td><td><input id="p_netIncome" type="number" step="any" oninput="recalc()" /></td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-tag">Cash Flow &amp; Balance Sheet</div>
+      <table class="input-table">
+        <thead><tr><th>Line Item</th><th>Current</th><th>Prior (Optional)</th></tr></thead>
+        <tbody>
+          <tr><td>Operating Cash Flow (OCF)</td><td><input id="c_ocf" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>CapEx (Positive Value)</td><td><input id="c_capex" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Total Cash</td><td><input id="c_cash" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Restricted Cash (Tax/Deposits)</td><td><input id="c_restrictedCash" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Accounts Receivable (AR)</td><td><input id="c_accountsReceivable" type="number" step="any" oninput="recalc()" /></td><td><input id="p_accountsReceivable" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>Inventory</td><td><input id="c_inventory" type="number" step="any" oninput="recalc()" /></td><td><input id="p_inventory" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>Accounts Payable (AP)</td><td><input id="c_accountsPayable" type="number" step="any" oninput="recalc()" /></td><td><input id="p_accountsPayable" type="number" step="any" oninput="recalc()" /></td></tr>
+          <tr><td>Current Assets</td><td><input id="c_currentAssets" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Current Liabilities</td><td><input id="c_currentLiabilities" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Retained Earnings</td><td><input id="c_retainedEarnings" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Total Assets</td><td><input id="c_totalAssets" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Total Liabilities</td><td><input id="c_totalLiabilities" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Total Equity</td><td><input id="c_totalEquity" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+          <tr><td>Interest-Bearing Debt</td><td><input id="c_interestBearingDebt" type="number" step="any" oninput="recalc()" /></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>2. Automated 5-Pillar Diagnostic Scorecard</h2>
+      <div id="gradeBanner" class="grade-banner grade-A"></div>
+      <div id="redFlagsBox" class="redflags-box"></div>
+      <div id="pillarGrid" class="pillar-grid"></div>
+
+      <h2 style="margin-top:8px;">3. 4-Number Baseline Handoff to Financial Decision Canvas</h2>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">Copy these 4 verified baseline numbers directly into Gate 1 to Gate 5 of the Financial Decision Canvas before committing new CapEx, hiring, or debt.</p>
+      <div id="handoffGrid" class="handoff-grid"></div>
+
+      <div class="actions-row no-print">
+        <button class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+        <button class="btn" onclick="copyJson()">Copy Diagnostic JSON</button>
+        <span id="copyStatus" style="font-size:12px;color:var(--teal);align-self:center;"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Financial Review Canvas (v1.0.0)</strong> by Binova Institute (PT Inovasi Berdampak Besar). Code licensed under Apache 2.0; methodology &amp; documentation under CC BY-SA 4.0. Educational and internal diagnostic decision support only; not certified audit, tax, or investment advice. Web: https://binovainstitute.com/financial-review-canvas/
+  </footer>
+
+  <script>
+    function roundHalfUp(value, digits = 2) {
+      const factor = Math.pow(10, digits);
+      const sign = value < 0 ? -1 : 1;
+      const scaled = Math.abs(value) * factor + 1e-9;
+      const rounded = Math.floor(scaled + 0.5) / factor;
+      const res = sign * rounded;
+      return Object.is(res, -0) ? 0 : res;
+    }
+
+    function numVal(id) {
+      const el = document.getElementById(id);
+      if (!el || el.value === "") return null;
+      const v = Number(el.value);
+      return Number.isFinite(v) ? v : null;
+    }
+
+    function fmt(v, suffix = "") {
+      if (v === null || v === undefined || v === "MISSING") return "MISSING";
+      if (typeof v === "number") return v.toLocaleString("en-US", { maximumFractionDigits: 2 }) + suffix;
+      return String(v);
+    }
+
+    function deriveIncome(p) {
+      const rev = p.revenue ?? null;
+      let cogs = p.cogs ?? null;
+      let gp = p.grossProfit ?? null;
+      if (gp === null && rev !== null && cogs !== null) gp = rev - cogs;
+      if (cogs === null && rev !== null && gp !== null) cogs = rev - gp;
+      const opex = p.opex ?? null;
+      let ebit = p.ebit ?? null;
+      if (ebit === null && gp !== null && opex !== null) ebit = gp - opex;
+      const interest = p.interestExpense ?? null;
+      let ebt = p.ebt ?? null;
+      if (ebt === null && ebit !== null && interest !== null) ebt = ebit - interest;
+      return { revenue: rev, cogs, grossProfit: gp, opex, ebit, interestExpense: interest, ebt, netIncome: p.netIncome ?? null };
+    }
+
+    function evaluateFinancialReview(payload) {
+      const currency = String(payload.currency || "IDR");
+      const periodDays = Number(payload.periodDays || 365);
+      const curRaw = payload.current || {};
+      const priRaw = payload.prior || null;
+      const cur = deriveIncome(curRaw);
+      const pri = priRaw ? deriveIncome(priRaw) : null;
+      const rev = cur.revenue;
+      const redFlags = [];
+      const pillarStatuses = {};
+
+      if (rev === null) return null;
+
+      // Pillar 1
+      let p1;
+      if (rev <= 0) {
+        p1 = { status: "CRITICAL", revenue: roundHalfUp(rev, 2), gpmPct: "CRITICAL", opmPct: "CRITICAL", npmPct: "CRITICAL" };
+        redFlags.push("Zero or negative revenue reported in current period.");
+      } else {
+        const gpmPct = cur.grossProfit !== null ? roundHalfUp((cur.grossProfit / rev) * 100, 2) : null;
+        const cogsPct = cur.cogs !== null ? roundHalfUp((cur.cogs / rev) * 100, 2) : null;
+        const opexPct = cur.opex !== null ? roundHalfUp((cur.opex / rev) * 100, 2) : null;
+        const opmPct = cur.ebit !== null ? roundHalfUp((cur.ebit / rev) * 100, 2) : null;
+        const npmPct = cur.netIncome !== null ? roundHalfUp((cur.netIncome / rev) * 100, 2) : null;
+        p1 = {
+          revenue: roundHalfUp(rev, 2),
+          cogsPct: cogsPct ?? "MISSING",
+          gpmPct: gpmPct ?? "MISSING",
+          opexPct: opexPct ?? "MISSING",
+          opmPct: opmPct ?? "MISSING",
+          npmPct: npmPct ?? "MISSING",
+        };
+        let revG = null, opexG = null, gpmD = null;
+        if (pri && pri.revenue !== null && pri.revenue > 0) {
+          revG = roundHalfUp(((rev - pri.revenue) / pri.revenue) * 100, 2);
+          p1.revenueGrowthPct = revG;
+          if (cur.opex !== null && pri.opex !== null && pri.opex > 0) {
+            opexG = roundHalfUp(((cur.opex - pri.opex) / pri.opex) * 100, 2);
+            p1.opexGrowthPct = opexG;
+          }
+          if (gpmPct !== null && pri.grossProfit !== null) {
+            gpmD = roundHalfUp(gpmPct - (pri.grossProfit / pri.revenue) * 100, 2);
+            p1.gpmDeltaPp = gpmD;
+          }
+        }
+        const negOpLev = revG !== null && opexG !== null && opexG > revG;
+        const marginErosion = gpmD !== null && gpmD <= -2.0;
+        if (negOpLev) redFlags.push(`Negative operating leverage: OPEX grew ${opexG}% vs Revenue growth ${revG}%.`);
+        if (marginErosion) redFlags.push(`Silent margin erosion: GPM dropped ${gpmD} percentage points.`);
+        if ((opmPct !== null && opmPct <= 0) || (npmPct !== null && npmPct <= 0)) {
+          p1.status = "CRITICAL";
+          redFlags.push("Core operations or bottom-line profitability is negative (OPM/NPM <= 0%).");
+        } else if (negOpLev || marginErosion) {
+          p1.status = "CAUTION";
+        } else if (gpmPct === null && opmPct === null && npmPct === null) {
+          p1.status = "MISSING";
+        } else {
+          p1.status = "SAFE";
+        }
+      }
+      pillarStatuses.pillar1_commonSize = p1.status;
+
+      // Pillar 2
+      const ni = cur.netIncome;
+      const ocf = curRaw.ocf ?? null;
+      const capex = curRaw.capex ?? null;
+      let fakeCashTrap = false;
+      let qoiVal = null;
+      let p2;
+      if (ni !== null && ocf !== null) {
+        const cashGap = roundHalfUp(ocf - ni, 2);
+        const fcf = capex !== null ? roundHalfUp(ocf - capex, 2) : "MISSING";
+        let st, note;
+        if (ni <= 0 && ocf > 0) {
+          fakeCashTrap = true;
+          st = "CRITICAL";
+          note = "Fake Cash Trap signal: positive OCF during a Net Loss (NAYZ pattern).";
+          redFlags.push(note);
+        } else if (ni <= 0 && ocf <= 0) {
+          st = "CRITICAL";
+          note = "Simultaneous Net Loss and negative Operating Cash Flow.";
+          redFlags.push(note);
+        } else {
+          qoiVal = roundHalfUp(ocf / ni, 2);
+          if (qoiVal >= 1.0) { st = "SAFE"; note = "Healthy profit-to-cash conversion (QoI >= 1.0x)."; }
+          else if (qoiVal >= 0.8) { st = "CAUTION"; note = "Mild profit-to-cash lag (QoI 0.80x to 0.99x)."; }
+          else { st = "CRITICAL"; note = `Paper profit warning: QoI is ${qoiVal}x (< 0.80x); cash is stuck in working capital.`; redFlags.push(note); }
+        }
+        p2 = { status: st, netIncome: roundHalfUp(ni, 2), ocf: roundHalfUp(ocf, 2), cashGap, qoi: qoiVal ?? "N/A (Net Loss)", fcf, fakeCashTrap, note };
+      } else {
+        p2 = { status: "MISSING" };
+      }
+      pillarStatuses.pillar2_profitToCash = p2.status;
+
+      // Pillar 3
+      const ta = curRaw.totalAssets ?? null;
+      const te = curRaw.totalEquity ?? null;
+      const negativeEquity = te !== null && te <= 0;
+      let leverageInflatedRoe = false;
+      let p3;
+      if (negativeEquity) {
+        p3 = { status: "CRITICAL", totalEquity: roundHalfUp(te, 2), negativeEquity: true, leverageInflatedRoe: false };
+        redFlags.push("Negative or zero book equity (insolvency warning).");
+      } else if (ni !== null && rev > 0 && ta !== null && ta > 0 && te !== null) {
+        const roePct = roundHalfUp((ni / te) * 100, 2);
+        const npmPctVal = roundHalfUp((ni / rev) * 100, 2);
+        const atVal = roundHalfUp(rev / ta, 2);
+        const emVal = roundHalfUp(ta / te, 2);
+        const qoiWeak = (qoiVal !== null && qoiVal < 0.8) || fakeCashTrap;
+        leverageInflatedRoe = emVal > 2.5 && roePct > 0 && (npmPctVal < 10.0 || qoiWeak);
+        if (leverageInflatedRoe) redFlags.push(`Leverage-Inflated ROE: Equity Multiplier is ${emVal}x (> 2.5x) while NPM is ${npmPctVal}% / QoI is weak.`);
+        const st = roePct <= 0 ? "CRITICAL" : (emVal > 2.5 || roePct < 15.0 ? "CAUTION" : "SAFE");
+        p3 = { status: st, roePct, threeFactor: { netMarginPct: npmPctVal, assetTurnover: atVal, equityMultiplier: emVal }, leverageInflatedRoe, negativeEquity: false };
+      } else {
+        p3 = { status: "MISSING", negativeEquity: false, leverageInflatedRoe: false };
+      }
+      pillarStatuses.pillar3_dupontRoe = p3.status;
+
+      // Pillar 4
+      const ar = curRaw.accountsReceivable ?? null;
+      const inv = curRaw.inventory ?? null;
+      const ap = curRaw.accountsPayable ?? null;
+      const cash = curRaw.cash ?? null;
+      const cl = curRaw.currentLiabilities ?? null;
+      const dso = ar !== null && rev > 0 ? roundHalfUp((ar / rev) * periodDays, 1) : null;
+      const dio = inv !== null && cur.cogs !== null && cur.cogs > 0 ? roundHalfUp((inv / cur.cogs) * periodDays, 1) : null;
+      const dpo = ap !== null && cur.cogs !== null && cur.cogs > 0 ? roundHalfUp((ap / cur.cogs) * periodDays, 1) : null;
+      const ccc = dso !== null && dio !== null && dpo !== null ? roundHalfUp(dso + dio - dpo, 1) : null;
+      const quickRatio = cash !== null && ar !== null && cl !== null && cl > 0 ? roundHalfUp((cash + ar) / cl, 2) : null;
+      let p4;
+      if (dso === null && quickRatio === null) {
+        p4 = { status: "MISSING" };
+      } else {
+        let st = "SAFE";
+        if ((dso !== null && dso > 90) || (quickRatio !== null && quickRatio < 1.0)) st = "CRITICAL";
+        else if ((dso !== null && dso > 70) || (quickRatio !== null && quickRatio < 1.5)) st = "CAUTION";
+        if (dso !== null && dso > 70) redFlags.push(`Slow receivables collection: DSO is ${dso} days (> 70 days threshold).`);
+        if (quickRatio !== null && quickRatio < 1.0) redFlags.push(`Short-term liquidity strain: Quick Ratio is ${quickRatio}x (< 1.0x).`);
+        p4 = { status: st, dsoDays: dso ?? "MISSING", dioDays: dio ?? "MISSING", dpoDays: dpo ?? "MISSING", cccDays: ccc ?? "MISSING", quickRatio: quickRatio ?? "MISSING" };
+        if (priRaw && pri && pri.revenue !== null && pri.revenue > 0 && dso !== null && priRaw.accountsReceivable !== null) {
+          const priDso = (priRaw.accountsReceivable / pri.revenue) * periodDays;
+          const dsoDelta = roundHalfUp(dso - priDso, 1);
+          const cashLockedDso = roundHalfUp(dsoDelta * (rev / periodDays), 2);
+          p4.cashLeakage = { dsoDeltaDays: dsoDelta, cashLockedByDso: cashLockedDso };
+          if (dsoDelta >= 10) redFlags.push(`Receivables bloat: DSO rose +${dsoDelta} days, locking ${currency} ${Math.round(cashLockedDso).toLocaleString("en-US")} in cash.`);
+        }
+      }
+      pillarStatuses.pillar4_workingCapital = p4.status;
+
+      // Pillar 5
+      const ibDebt = curRaw.interestBearingDebt ?? null;
+      const ebit = cur.ebit;
+      const intExp = cur.interestExpense;
+      let derVal = null, derTier = "MISSING";
+      if (ibDebt !== null && te !== null) {
+        if (te <= 0) derTier = "CRITICAL (Negative/Zero Equity)";
+        else {
+          derVal = roundHalfUp(ibDebt / te, 2);
+          derTier = derVal <= 1.0 ? "SAFE (<= 1.0x)" : (derVal <= 1.5 ? "CAUTION (1.01x - 1.5x)" : "CRITICAL (> 1.5x)");
+        }
+      }
+      let icrVal = "MISSING", icrTier = "MISSING";
+      if (ebit !== null && intExp !== null) {
+        if (intExp === 0) {
+          icrVal = ebit > 0 ? "Debt-Free (Zero Interest)" : "N/A (Operating Loss)";
+          icrTier = ebit > 0 ? "SAFE (Zero Interest Expense)" : "CRITICAL (Operating Loss)";
+        } else if (intExp > 0) {
+          const icrNum = roundHalfUp(ebit / intExp, 2);
+          icrVal = icrNum;
+          icrTier = icrNum >= 3.0 ? "SAFE (>= 3.0x)" : (icrNum >= 2.0 ? "CAUTION (2.0x - 2.99x)" : "CRITICAL (< 2.0x)");
+        }
+      }
+      const ca = curRaw.currentAssets ?? null;
+      const re = curRaw.retainedEarnings ?? null;
+      const tl = curRaw.totalLiabilities ?? null;
+      let zDistress = false;
+      let altmanBlock = "MISSING";
+      if (ca !== null && cl !== null && re !== null && ebit !== null && te !== null && tl !== null && tl > 0 && ta !== null && ta > 0) {
+        const zPrime = roundHalfUp(
+          0.717 * ((ca - cl) / ta) + 0.847 * (re / ta) + 3.107 * (ebit / ta) + 0.42 * (te / tl) + 0.998 * (rev / ta),
+          2
+        );
+        let zone = zPrime > 2.9 ? "SAFE (> 2.90)" : (zPrime >= 1.23 ? "GREY ZONE (1.23 - 2.90)" : "DISTRESS (< 1.23)");
+        if (zPrime < 1.23) { zDistress = true; redFlags.push(`Private Altman Z'-Score is ${zPrime} (< 1.23 Distress Zone).`); }
+        altmanBlock = { zPrimeScore: zPrime, zone };
+      }
+      let p5;
+      if (derTier === "MISSING" && icrTier === "MISSING" && altmanBlock === "MISSING") {
+        p5 = { status: "MISSING" };
+      } else {
+        let st = "SAFE";
+        if (derTier.includes("CRITICAL") || icrTier.includes("CRITICAL") || zDistress) {
+          st = "CRITICAL";
+          if (derTier.includes("CRITICAL")) redFlags.push(`High leverage risk: Interest-Bearing DER is ${derVal !== null ? derVal : "N/A"} (${derTier}).`);
+          if (icrTier.includes("CRITICAL")) redFlags.push(`Thin interest coverage: ICR is ${icrVal} (${icrTier}).`);
+        } else if (derTier.includes("CAUTION") || icrTier.includes("CAUTION") || (typeof altmanBlock === "object" && altmanBlock.zone.includes("GREY"))) {
+          st = "CAUTION";
+        }
+        p5 = { status: st, derRatio: derVal ?? "MISSING", derTier, icrRatio: icrVal, icrTier, altmanZPrime: altmanBlock };
+      }
+      pillarStatuses.pillar5_solvency = p5.status;
+
+      // Health Grade
+      const vals = Object.values(pillarStatuses);
+      const critCount = vals.filter((s) => s === "CRITICAL").length;
+      const cautCount = vals.filter((s) => s === "CAUTION").length;
+      const bothLoss = ni !== null && ni <= 0 && ocf !== null && ocf <= 0;
+      let grade = "A", label = "Strong & Expansion-Ready";
+      if (critCount >= 3 || negativeEquity || bothLoss) { grade = "F"; label = "Critical Distress / Insolvency Risk"; }
+      else if (critCount === 2 || fakeCashTrap || zDistress) { grade = "D"; label = "High Risk / Restructure Required"; }
+      else if (critCount === 1 || cautCount >= 3) { grade = "C"; label = "Fragile / Margin or Working-Capital Strain"; }
+      else if (cautCount >= 1) { grade = "B"; label = "Healthy with Watch-Items"; }
+
+      // Handoff
+      const restricted = curRaw.restrictedCash ?? null;
+      let safeCash = "MISSING", safeCashNote = "Provide cash balance for Gate 1 runway.";
+      if (cash !== null) {
+        if (restricted !== null) { safeCash = roundHalfUp(cash - restricted, 2); safeCashNote = "Unrestricted cash verified."; }
+        else { safeCash = roundHalfUp(cash, 2); safeCashNote = "Deduct tax & deposits before Gate 1."; }
+      }
+      return {
+        currency,
+        periodDays,
+        healthGrade: { grade, label, criticalPillars: critCount, cautionPillars: cautCount },
+        pillars: { pillar1_commonSize: p1, pillar2_profitToCash: p2, pillar3_dupontRoe: p3, pillar4_workingCapital: p4, pillar5_solvency: p5 },
+        redFlags,
+        fdcBaselineHandoff: {
+          unrestrictedSafeCash: safeCash,
+          safeCashNote,
+          grossMarginPct: p1.gpmPct ?? "MISSING",
+          dsoDays: p4.dsoDays ?? "MISSING",
+          debtHeadroom: { derRatio: derVal ?? "MISSING", icrRatio: icrVal, status: p5.status },
+        },
+      };
+    }
+
+    const PRESETS = {
+      NAYZ: {
+        currency: "IDR (Millions)", periodDays: 365,
+        prior: { revenue: 35037, cogs: 24500, opex: 9800, accountsReceivable: 3200 },
+        current: { revenue: 23860, cogs: 17179, opex: 10971, ebit: -4290, interestExpense: 420, netIncome: -4290, ocf: 12200, capex: 600, cash: 14000, restrictedCash: 1500, accountsReceivable: 4200, inventory: 2100, accountsPayable: 3100, currentAssets: 21500, currentLiabilities: 12000, retainedEarnings: -8500, totalAssets: 55000, totalLiabilities: 20000, totalEquity: 35000, interestBearingDebt: 8500 }
+      },
+      PPGL: {
+        currency: "IDR (Billions)", periodDays: 365,
+        prior: { revenue: 212.1, cogs: 165.0, opex: 28.0, accountsReceivable: 38.0 },
+        current: { revenue: 175.0, cogs: 138.0, opex: 26.5, ebit: 10.5, interestExpense: 1.8, netIncome: 7.1, ocf: 23.1, capex: 4.5, cash: 18.0, restrictedCash: 1.0, accountsReceivable: 39.8, inventory: 2.5, accountsPayable: 15.0, currentAssets: 65.0, currentLiabilities: 42.0, retainedEarnings: 35.0, totalAssets: 145.0, totalLiabilities: 68.2, totalEquity: 76.8, interestBearingDebt: 51.5 }
+      },
+      MIKA: {
+        currency: "IDR (Billions)", periodDays: 365,
+        prior: { revenue: 4875.8, cogs: 2230.0, opex: 1120.0, accountsReceivable: 360.0 },
+        current: { revenue: 5368.3, cogs: 2432.0, opex: 1200.0, ebit: 1736.3, interestExpense: 0, netIncome: 1363.5, ocf: 1934.8, capex: 450.0, cash: 2500.0, restrictedCash: 100.0, accountsReceivable: 400.0, inventory: 120.0, accountsPayable: 250.0, currentAssets: 3200.0, currentLiabilities: 668.0, retainedEarnings: 4200.0, totalAssets: 8500.0, totalLiabilities: 1250.0, totalEquity: 7250.0, interestBearingDebt: 7.2 }
+      },
+      MYOR: {
+        currency: "IDR (Billions)", periodDays: 365,
+        prior: { revenue: 36082.0, cogs: 27700.0, opex: 4900.0, accountsReceivable: 7400.0 },
+        current: { revenue: 38680.0, cogs: 30170.0, opex: 5100.0, ebit: 3410.0, interestExpense: 544.0, netIncome: 2860.0, ocf: 1520.0, capex: 1200.0, cash: 4100.0, restrictedCash: 250.0, accountsReceivable: 8647.0, inventory: 4200.0, accountsPayable: 3100.0, currentAssets: 17500.0, currentLiabilities: 8800.0, retainedEarnings: 14200.0, totalAssets: 28500.0, totalLiabilities: 12800.0, totalEquity: 15700.0, interestBearingDebt: 5200.0 }
+      }
+    };
+
+    const CUR_KEYS = ["revenue","cogs","opex","ebit","interestExpense","netIncome","ocf","capex","cash","restrictedCash","accountsReceivable","inventory","accountsPayable","currentAssets","currentLiabilities","retainedEarnings","totalAssets","totalLiabilities","totalEquity","interestBearingDebt"];
+    const PRI_KEYS = ["revenue","cogs","opex","ebit","interestExpense","netIncome","accountsReceivable","inventory","accountsPayable"];
+
+    let lastResult = null;
+
+    function loadPreset(code) {
+      const p = PRESETS[code];
+      if (!p) return;
+      document.getElementById("currency").value = p.currency;
+      document.getElementById("periodDays").value = p.periodDays;
+      CUR_KEYS.forEach((k) => { const el = document.getElementById("c_" + k); if (el) el.value = p.current[k] ?? ""; });
+      PRI_KEYS.forEach((k) => { const el = document.getElementById("p_" + k); if (el) el.value = (p.prior && p.prior[k] !== undefined) ? p.prior[k] : ""; });
+      recalc();
+    }
+
+    function clearInputs() {
+      CUR_KEYS.forEach((k) => { const el = document.getElementById("c_" + k); if (el) el.value = ""; });
+      PRI_KEYS.forEach((k) => { const el = document.getElementById("p_" + k); if (el) el.value = ""; });
+      recalc();
+    }
+
+    function gatherPayload() {
+      const current = {};
+      CUR_KEYS.forEach((k) => { const v = numVal("c_" + k); if (v !== null) current[k] = v; });
+      const prior = {};
+      PRI_KEYS.forEach((k) => { const v = numVal("p_" + k); if (v !== null) prior[k] = v; });
+      return {
+        currency: document.getElementById("currency").value || "IDR",
+        periodDays: Number(document.getElementById("periodDays").value || 365),
+        current,
+        prior: Object.keys(prior).length ? prior : undefined,
+      };
+    }
+
+    function renderCard(title, status, rows) {
+      return `
+        <div class="pillar-card">
+          <div class="pillar-head">
+            <span class="pillar-name">${title}</span>
+            <span class="status-pill st-${status}">${status}</span>
+          </div>
+          ${rows.map(([k, v]) => `<div class="metric-row"><span>${k}</span><span class="metric-val">${v}</span></div>`).join("")}
+        </div>
+      `;
+    }
+
+    function recalc() {
+      const payload = gatherPayload();
+      const res = evaluateFinancialReview(payload);
+      lastResult = res;
+      if (!res) {
+        document.getElementById("gradeBanner").innerHTML = "<div><div class='grade-title'>Enter Current Period Revenue</div><p class='grade-sub'>Fill in your numbers on the left or click an IDX FY2025 benchmark preset above.</p></div>";
+        document.getElementById("redFlagsBox").innerHTML = "";
+        document.getElementById("pillarGrid").innerHTML = "";
+        document.getElementById("handoffGrid").innerHTML = "";
+        return;
+      }
+      const hg = res.healthGrade;
+      const gb = document.getElementById("gradeBanner");
+      gb.className = "grade-banner grade-" + hg.grade;
+      gb.innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="grade-badge">${hg.grade}</div>
+          <div>
+            <div class="grade-title">Health Grade ${hg.grade}: ${hg.label}</div>
+            <p class="grade-sub">Critical Pillars: ${hg.criticalPillars} | Caution Pillars: ${hg.cautionPillars} | Scale: ${res.currency}</p>
+          </div>
+        </div>
+      `;
+
+      const rfBox = document.getElementById("redFlagsBox");
+      if (res.redFlags.length) {
+        rfBox.className = "redflags-box";
+        rfBox.innerHTML = `<h3>Red Flags Triggered (${res.redFlags.length})</h3><ul>${res.redFlags.map((r) => `<li>${r}</li>`).join("")}</ul>`;
+      } else {
+        rfBox.className = "redflags-box clean";
+        rfBox.innerHTML = `<h3>Red Flags Triggered (0)</h3><ul><li>No structural financial red flags triggered in this period.</li></ul>`;
+      }
+
+      const p = res.pillars;
+      const p1Rows = [
+        ["Gross Margin (GPM)", fmt(p.pillar1_commonSize.gpmPct, "%")],
+        ["Operating Margin (OPM)", fmt(p.pillar1_commonSize.opmPct, "%")],
+        ["Net Margin (NPM)", fmt(p.pillar1_commonSize.npmPct, "%")],
+        ["Revenue Growth", p.pillar1_commonSize.revenueGrowthPct !== undefined ? fmt(p.pillar1_commonSize.revenueGrowthPct, "%") : "Single Period"],
+      ];
+      const p2Rows = [
+        ["Quality of Income (QoI)", typeof p.pillar2_profitToCash.qoi === "number" ? p.pillar2_profitToCash.qoi + "x" : fmt(p.pillar2_profitToCash.qoi)],
+        ["Cash Gap (OCF - NI)", fmt(p.pillar2_profitToCash.cashGap)],
+        ["Free Cash Flow (FCF)", fmt(p.pillar2_profitToCash.fcf)],
+        ["Fake Cash Trap", p.pillar2_profitToCash.fakeCashTrap ? "DETECTED" : "No"],
+      ];
+      const p3Rows = [
+        ["Return on Equity (ROE)", fmt(p.pillar3_dupontRoe.roePct, "%")],
+        ["Asset Turnover", p.pillar3_dupontRoe.threeFactor ? p.pillar3_dupontRoe.threeFactor.assetTurnover + "x" : "MISSING"],
+        ["Equity Multiplier", p.pillar3_dupontRoe.threeFactor ? p.pillar3_dupontRoe.threeFactor.equityMultiplier + "x" : "MISSING"],
+        ["Leverage-Inflated ROE", p.pillar3_dupontRoe.leverageInflatedRoe ? "ALERT" : "No"],
+      ];
+      const p4Rows = [
+        ["DSO / DIO / DPO", `${fmt(p.pillar4_workingCapital.dsoDays, "d")} / ${fmt(p.pillar4_workingCapital.dioDays, "d")} / ${fmt(p.pillar4_workingCapital.dpoDays, "d")}`],
+        ["Cash Conversion Cycle", fmt(p.pillar4_workingCapital.cccDays, " days")],
+        ["Quick Ratio", typeof p.pillar4_workingCapital.quickRatio === "number" ? p.pillar4_workingCapital.quickRatio + "x" : fmt(p.pillar4_workingCapital.quickRatio)],
+        ["DSO Cash Locked", p.pillar4_workingCapital.cashLeakage ? fmt(p.pillar4_workingCapital.cashLeakage.cashLockedByDso) : "Single Period"],
+      ];
+      const zObj = p.pillar5_solvency.altmanZPrime;
+      const p5Rows = [
+        ["Interest-Bearing DER", typeof p.pillar5_solvency.derRatio === "number" ? p.pillar5_solvency.derRatio + "x" : fmt(p.pillar5_solvency.derRatio)],
+        ["Interest Coverage (ICR)", typeof p.pillar5_solvency.icrRatio === "number" ? p.pillar5_solvency.icrRatio + "x" : fmt(p.pillar5_solvency.icrRatio)],
+        ["Private Altman Z'-Score", typeof zObj === "object" ? `${zObj.zPrimeScore} (${zObj.zone.split(" ")[0]})` : "MISSING"],
+      ];
+
+      document.getElementById("pillarGrid").innerHTML =
+        renderCard("Pillar 1: Common-Size P&L", p.pillar1_commonSize.status, p1Rows) +
+        renderCard("Pillar 2: Profit-to-Cash Bridge", p.pillar2_profitToCash.status, p2Rows) +
+        renderCard("Pillar 3: DuPont ROE", p.pillar3_dupontRoe.status, p3Rows) +
+        renderCard("Pillar 4: Working Capital & CCC", p.pillar4_workingCapital.status, p4Rows) +
+        renderCard("Pillar 5: Solvency & Altman Z'", p.pillar5_solvency.status, p5Rows);
+
+      const ho = res.fdcBaselineHandoff;
+      document.getElementById("handoffGrid").innerHTML = `
+        <div class="handoff-card">
+          <div class="handoff-label">1. Unrestricted Safe Cash</div>
+          <div class="handoff-num">${fmt(ho.unrestrictedSafeCash)}</div>
+          <div class="handoff-note">${ho.safeCashNote}</div>
+        </div>
+        <div class="handoff-card">
+          <div class="handoff-label">2. Gross Margin (GPM)</div>
+          <div class="handoff-num">${fmt(ho.grossMarginPct, "%")}</div>
+          <div class="handoff-note">Baseline unit margin for Gate 2</div>
+        </div>
+        <div class="handoff-card">
+          <div class="handoff-label">3. Days Sales Outstanding</div>
+          <div class="handoff-num">${fmt(ho.dsoDays, "d")}</div>
+          <div class="handoff-note">Collection lag for Gate 3</div>
+        </div>
+        <div class="handoff-card">
+          <div class="handoff-label">4. Debt Headroom</div>
+          <div class="handoff-num">${typeof ho.debtHeadroom.derRatio === "number" ? ho.debtHeadroom.derRatio + "x DER" : fmt(ho.debtHeadroom.derRatio)}</div>
+          <div class="handoff-note">ICR: ${typeof ho.debtHeadroom.icrRatio === "number" ? ho.debtHeadroom.icrRatio + "x" : ho.debtHeadroom.icrRatio} (${ho.debtHeadroom.status})</div>
+        </div>
+      `;
+    }
+
+    function copyJson() {
+      if (!lastResult) return;
+      navigator.clipboard.writeText(JSON.stringify(lastResult, null, 2)).then(() => {
+        const el = document.getElementById("copyStatus");
+        el.textContent = "Diagnostic JSON copied to clipboard.";
+        setTimeout(() => { el.textContent = ""; }, 2500);
+      });
+    }
+
+    loadPreset("NAYZ");
+  </script>
+</body>
+</html>
