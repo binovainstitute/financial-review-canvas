@@ -1,5 +1,10 @@
 # Financial Review Canvas (v1.0.0)
 
+[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content_License-CC_BY--SA_4.0-lightgrey.svg)](LICENSE-CONTENT)
+[![Code License: Apache 2.0](https://img.shields.io/badge/Code_License-Apache_2.0-blue.svg)](LICENSE)
+[![Agent Skills Standard](https://img.shields.io/badge/Agent_Skill-agentskills.io-0f766e.svg)](skills/financial-review-expert/)
+[![Binova Institute](https://img.shields.io/badge/By-Binova_Institute-191839.svg)](https://binovainstitute.com/financial-review-canvas/)
+
 **Open-Source 5-Pillar Trailing Financial Diagnostic & CFO Check-Up Toolkit** by **Binova Institute (PT Inovasi Berdampak Besar)**.
 
 Before stress-testing a new CapEx, branch expansion, hiring plan, or debt commitment in the [Financial Decision Canvas](https://binovainstitute.com/financial-decision-canvas/), diagnose your trailing 3 to 24 month financial statements first with the **Financial Review Canvas** to detect Fake Cash Traps, Leverage-Inflated ROE, working capital cash leakage, and solvency pressure.
@@ -45,17 +50,29 @@ npm test
 
 Runs all 8 Node.js edge-case tests with 100% cross-language parity against Python `frc_calc.py`, plus the static & chat-parity linter.
 
+## Binova Open-Source Decision & Finance Ecosystem
 
-## Binova Open-Source Decision Ecosystem
+Use **Financial Review Canvas** alongside all 6 zero-dependency open-source tools from **Binova Institute**:
 
-Use Financial Review Canvas together with the other zero-dependency frameworks from Binova Institute:
-- **Step 1 (Pre-Launch Idea & Pricing Validation):** [Business Simulator (v1.0.0)](https://github.com/binovainstitute/business-simulator) ([Web Page](https://binovainstitute.com/business-simulator/)) - validate market demand, WTP, and correlated unit economics before capital commitment.
-- **Step 2 (Historical Financial Audit):** **Financial Review Canvas (v1.0.0)** (this repository) - audit trailing statements and extract 4 verified baseline numbers.
-- **Step 3 (Capital Allocation Stress-Test):** [Financial Decision Canvas (v1.2.0)](https://github.com/binovainstitute/financial-decision-canvas) ([Web Page](https://binovainstitute.com/financial-decision-canvas/)) - stress-test CapEx, expansion, hiring, and debt across 5 gates.
+| Tool | Pillar | Purpose | Links |
+| :--- | :--- | :--- | :--- |
+| **[binova-cash-parser](https://github.com/binovainstitute/binova-cash-parser)** | Finance | Bank statement parsing and cash flow categorization | [GitHub](https://github.com/binovainstitute/binova-cash-parser) |
+| **[binova-finance-calculator](https://github.com/binovainstitute/binova-finance-calculator)** | Finance | Quick BEP, cash runway, margin, and sensitivity calculator | [Web](https://binovainstitute.com/finance-calculator/) / [GitHub](https://github.com/binovainstitute/binova-finance-calculator) |
+| **Financial Review Canvas (this repo)** | Finance | 5-Pillar trailing financial statement diagnostic (v1.0.0) | [Web](https://binovainstitute.com/financial-review-canvas/) / [GitHub](https://github.com/binovainstitute/financial-review-canvas) |
+| **[Financial Decision Canvas](https://github.com/binovainstitute/financial-decision-canvas)** | Finance | 5-Gate forward capital allocation stress-test (v1.2.0) | [Web](https://binovainstitute.com/financial-decision-canvas/) / [GitHub](https://github.com/binovainstitute/financial-decision-canvas) |
+| **[Business Simulator](https://github.com/binovainstitute/business-simulator)** | Bisnis | 6-stage market, pricing WTP, and Monte Carlo unit economics (v1.0.0) | [Web](https://binovainstitute.com/business-simulator/) / [GitHub](https://github.com/binovainstitute/business-simulator) |
+| **[binova-geo-radar](https://github.com/binovainstitute/binova-geo-radar)** | Inovasi | Live technical GEO/AEO scanner and 3-AI visibility audit (v1.0.0) | [Web](https://binovainstitute.com/geo-radar/) / [GitHub](https://github.com/binovainstitute/binova-geo-radar) |
+
+## Learn, Apply & Connect with Binova Institute
+
+- **Informal MBA & 26 Practical Playbooks**: https://binovainstitute.com/blog/
+- **Boardroom Approval Pack (Corporate Clinics & Pilot Sessions)**: https://binovainstitute.com/boardroom-pack/
+- **LinkedIn**: https://www.linkedin.com/company/binovainstitute/
+- **Threads Ecosystem**: [@binovainstitute](https://www.threads.com/@binovainstitute) | [@bisnisframework](https://www.threads.com/@bisnisframework) | [@inovasiframework](https://www.threads.com/@inovasiframework)
 
 ## License & Corporate Training
 
 - **Content, Canvases, PDFs, Sheets, Datasets & Skill Docs**: CC BY-SA 4.0 (`LICENSE-CONTENT`)
 - **Code, HTML App, Node.js & Python Engines**: Apache 2.0 (`LICENSE`)
 - **100% Private Internal Corporate Use**: Free to use internally without sharing confidential company data.
-- **Executive Workshops & Corporate Training**: https://tally.so/r/0V8M0Q | `info@binovainstitute.com`
+- **Executive Workshops & Corporate Training**: https://binovainstitute.com/boardroom-pack/ | https://tally.so/r/0V8M0Q | `info@binovainstitute.com`
